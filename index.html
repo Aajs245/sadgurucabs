@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadguru Enterprises – Tours & Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96B;
+  --gold-dark: #9A7332;
+  --gold-pale: #F5E6B8;
+  --black: #080808;
+  --black-mid: #111111;
+  --black-card: #161616;
+  --black-border: #222222;
+  --white: #FAFAFA;
+  --white-dim: rgba(250,250,250,0.75);
+  --text-muted: rgba(250,250,250,0.45);
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(201,168,76,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom Cursor ── */
+.cursor {
+  position: fixed; width: 12px; height: 12px;
+  background: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transition: transform 0.15s ease, opacity 0.2s;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid rgba(201,168,76,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transition: transform 0.35s ease, width 0.3s, height 0.3s;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+/* ── Noise Texture Overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1; opacity: 0.4;
+}
+
+/* ── Section Base ── */
+section { position: relative; z-index: 2; }
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  transition: background 0.5s, box-shadow 0.5s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.95);
+  box-shadow: 0 1px 0 var(--glass-border), 0 8px 40px rgba(0,0,0,0.6);
+  backdrop-filter: blur(20px);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+}
+.nav-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--black); font-weight: 900;
+  font-family: 'Playfair Display', serif;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+.nav-logo-text {
+  display: flex; flex-direction: column;
+}
+.nav-logo-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.5px; line-height: 1.1;
+}
+.nav-logo-sub {
+  font-size: 9px; font-weight: 500; letter-spacing: 2.5px;
+  color: var(--text-muted); text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  color: rgba(250,250,250,0.7); text-decoration: none;
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 100%;
+  height: 1px; background: var(--gold);
+  transition: right 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { right: 0; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black) !important; padding: 9px 22px;
+  border-radius: 6px; font-weight: 700 !important; letter-spacing: 1px !important;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(201,168,76,0.4) !important; }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+}
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: 0.3s; }
+
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0;
+  background: rgba(8,8,8,0.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 999;
+}
+.mobile-menu.open { display: block; }
+.mobile-menu ul { list-style: none; padding: 20px; }
+.mobile-menu ul li { border-bottom: 1px solid rgba(255,255,255,0.05); }
+.mobile-menu ul li a {
+  display: block; padding: 14px 0; color: var(--white-dim);
+  text-decoration: none; font-size: 13px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.mobile-menu ul li a:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: 
+    linear-gradient(180deg, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.3) 50%, rgba(8,8,8,0.85) 100%),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  0% { transform: scale(1.05) translate(0,0); }
+  100% { transform: scale(1.12) translate(-1%, -1%); }
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(201,168,76,0.08) 0%, transparent 65%);
+}
+
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 24px; max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(201,168,76,0.4); border-radius: 100px;
+  padding: 6px 18px; margin-bottom: 28px;
+  font-size: 10px; letter-spacing: 3px; color: var(--gold);
+  text-transform: uppercase; font-weight: 600;
+  background: rgba(201,168,76,0.06);
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge i { font-size: 8px; }
+
+.hero-logo-circle {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 0 60px rgba(201,168,76,0.4), 0 0 120px rgba(201,168,76,0.15);
+  animation: fadeUp 0.8s 0.1s ease both, pulse-glow 3s 1s ease-in-out infinite;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 800; color: var(--black);
+  letter-spacing: -1px;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 60px rgba(201,168,76,0.4), 0 0 120px rgba(201,168,76,0.15); }
+  50% { box-shadow: 0 0 80px rgba(201,168,76,0.6), 0 0 160px rgba(201,168,76,0.25); }
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 7vw, 84px); font-weight: 800;
+  line-height: 1.05; letter-spacing: -1px;
+  color: var(--white); margin-bottom: 8px;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+.hero-title span {
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle-company {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(13px, 2vw, 18px); font-weight: 300;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px;
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+.hero-sub {
+  font-size: clamp(13px, 1.5vw, 16px); color: var(--white-dim);
+  font-weight: 300; line-height: 1.8; max-width: 600px; margin: 0 auto 40px;
+  animation: fadeUp 0.9s 0.4s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.5s ease both;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  color: var(--black); padding: 16px 40px; border-radius: 8px;
+  font-weight: 700; font-size: 13px; letter-spacing: 1.5px;
+  text-transform: uppercase; text-decoration: none; border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+}
+.btn-gold::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(201,168,76,0.5); }
+.btn-gold:hover::before { opacity: 1; }
+.btn-outline {
+  background: rgba(255,255,255,0.04); color: var(--white);
+  padding: 16px 40px; border-radius: 8px;
+  font-weight: 600; font-size: 13px; letter-spacing: 1.5px;
+  text-transform: uppercase; text-decoration: none;
+  border: 1px solid rgba(201,168,76,0.35);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  display: flex; align-items: center; gap: 10px;
+  backdrop-filter: blur(10px);
+}
+.btn-outline:hover {
+  background: rgba(201,168,76,0.1); border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeUp 1s 0.8s ease both;
+}
+.hero-scroll span {
+  font-size: 9px; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 1; }
+  50% { transform: scaleY(0.5) translateY(10px); opacity: 0.4; }
+}
+
+.hero-stats {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  display: flex; justify-content: center;
+  background: linear-gradient(to right, transparent, rgba(8,8,8,0.8) 20%, rgba(8,8,8,0.8) 80%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--glass-border);
+  padding: 22px 5%;
+  animation: fadeUp 1s 0.7s ease both;
+}
+.stat-item {
+  flex: 1; text-align: center; max-width: 200px;
+  border-right: 1px solid rgba(201,168,76,0.12);
+  padding: 0 24px;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1;
+}
+.stat-label {
+  font-size: 10px; color: var(--text-muted); letter-spacing: 2px;
+  text-transform: uppercase; margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════ */
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-tag {
+  display: inline-block; font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--gold); font-weight: 600;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px); font-weight: 700;
+  color: var(--white); line-height: 1.15;
+}
+.section-title span { color: var(--gold); }
+.section-divider {
+  width: 60px; height: 2px; margin: 18px auto 20px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.section-desc {
+  color: var(--text-muted); font-size: 14px; max-width: 520px;
+  margin: 0 auto; line-height: 1.8; font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services {
+  padding: 110px 5%;
+  background: var(--black-mid);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2px;
+  max-width: 1200px; margin: 0 auto;
+  background: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px; overflow: hidden;
+}
+.service-card {
+  background: var(--black-card);
+  padding: 40px 36px; position: relative;
+  transition: background 0.35s;
+  overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity 0.35s;
+}
+.service-card:hover { background: #1a1a1a; }
+.service-card:hover::before { opacity: 1; }
+.service-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--gold); margin-bottom: 22px;
+  transition: background 0.3s, transform 0.3s;
+}
+.service-card:hover .service-icon {
+  background: rgba(201,168,76,0.15); transform: scale(1.1);
+}
+.service-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 10px;
+}
+.service-desc {
+  font-size: 13px; color: var(--text-muted); line-height: 1.75; font-weight: 300;
+}
+.service-arrow {
+  position: absolute; top: 36px; right: 36px;
+  color: rgba(201,168,76,0.2); font-size: 16px;
+  transition: color 0.3s, transform 0.3s;
+}
+.service-card:hover .service-arrow { color: var(--gold); transform: translate(3px, -3px); }
+
+/* ═══════════════════════════════════════════
+   FLEET
+═══════════════════════════════════════════ */
+#fleet {
+  padding: 110px 5%;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+#fleet::before {
+  content: ''; position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px; max-width: 1200px; margin: 0 auto;
+}
+.fleet-card {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: 16px; overflow: hidden;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  position: relative;
+}
+.fleet-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201,168,76,0.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.1);
+}
+.fleet-img-wrap {
+  height: 170px; overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a, #111);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.fleet-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+  filter: brightness(0.85);
+}
+.fleet-card:hover .fleet-img-wrap img { transform: scale(1.07); }
+.fleet-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(201,168,76,0.9); color: var(--black);
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+}
+.fleet-body { padding: 22px 20px; }
+.fleet-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 8px;
+}
+.fleet-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.fleet-tag {
+  font-size: 10px; color: var(--gold); border: 1px solid rgba(201,168,76,0.25);
+  padding: 3px 10px; border-radius: 4px; font-weight: 500; letter-spacing: 0.5px;
+  background: rgba(201,168,76,0.04);
+}
+.fleet-price {
+  display: flex; align-items: baseline; gap: 4px; margin-bottom: 18px;
+}
+.fleet-price-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700; color: var(--gold);
+}
+.fleet-price-unit { font-size: 11px; color: var(--text-muted); }
+.fleet-book {
+  width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black); border: none; padding: 12px;
+  border-radius: 8px; font-weight: 700; font-size: 11px;
+  letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.fleet-book:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ═══════════════════════════════════════════
+   WHY CHOOSE US
+═══════════════════════════════════════════ */
+#why {
+  padding: 110px 5%;
+  background: var(--black-mid);
+  position: relative;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px; max-width: 1100px; margin: 0 auto;
+}
+.why-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 18px;
+  padding: 36px 30px;
+  backdrop-filter: blur(20px);
+  transition: background 0.35s, border-color 0.35s, transform 0.35s;
+  position: relative; overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  opacity: 0; transition: opacity 0.35s;
+}
+.why-card:hover {
+  background: rgba(201,168,76,0.05);
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-5px);
+}
+.why-card:hover::before { opacity: 1; }
+.why-icon-wrap {
+  width: 60px; height: 60px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; color: var(--gold); margin-bottom: 20px;
+  transition: transform 0.3s;
+}
+.why-card:hover .why-icon-wrap { transform: rotate(-5deg) scale(1.1); }
+.why-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 10px;
+}
+.why-desc { font-size: 13px; color: var(--text-muted); line-height: 1.75; font-weight: 300; }
+
+/* ═══════════════════════════════════════════
+   INSTAGRAM GALLERY
+═══════════════════════════════════════════ */
+#gallery {
+  padding: 110px 5%;
+  background: var(--black);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 6px;
+  max-width: 1100px; margin: 0 auto;
+}
+.gallery-item {
+  position: relative; overflow: hidden;
+  border-radius: 4px; aspect-ratio: 1;
+  background: var(--black-card);
+  cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s, filter 0.3s;
+  filter: brightness(0.7) saturate(0.8);
+}
+.gallery-item:hover img { transform: scale(1.07); filter: brightness(0.5) saturate(0.5); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(8,8,8,0.7);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.35s;
+  gap: 8px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay i { font-size: 20px; color: var(--gold); }
+.gallery-overlay span {
+  font-size: 11px; color: var(--white-dim); letter-spacing: 1.5px; text-transform: uppercase;
+}
+.gallery-gold-card {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 20px;
+}
+.gallery-gold-card i { font-size: 30px; color: var(--black); opacity: 0.7; }
+.gallery-gold-card .g-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: var(--black); text-align: center;
+}
+.gallery-gold-card .g-sub {
+  font-size: 9px; letter-spacing: 2px; color: rgba(0,0,0,0.5); text-align: center; text-transform: uppercase;
+}
+.insta-follow {
+  text-align: center; margin-top: 40px;
+}
+.insta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  color: white; padding: 14px 32px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+}
+.insta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(253,29,29,0.3); }
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+#reviews {
+  padding: 110px 5%;
+  background: var(--black-mid);
+  position: relative; overflow: hidden;
+}
+#reviews::after {
+  content: '"'; position: absolute; top: 60px; right: 5%;
+  font-family: 'Playfair Display', serif; font-size: 320px; line-height: 1;
+  color: rgba(201,168,76,0.03); pointer-events: none; z-index: 0;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px; max-width: 1100px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.review-card {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: 18px; padding: 36px 30px;
+  transition: transform 0.35s, border-color 0.35s;
+}
+.review-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.25); }
+.review-stars { color: var(--gold); font-size: 14px; margin-bottom: 18px; letter-spacing: 2px; }
+.review-text {
+  font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400;
+  color: var(--white-dim); line-height: 1.75; font-style: italic; margin-bottom: 24px;
+}
+.review-author { display: flex; align-items: center; gap: 14px; }
+.review-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 18px;
+  font-weight: 700; color: var(--black); flex-shrink: 0;
+}
+.review-name {
+  font-weight: 600; font-size: 14px; color: var(--white); margin-bottom: 2px;
+}
+.review-loc { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+#about {
+  padding: 110px 5%;
+  background: var(--black);
+  position: relative; overflow: hidden;
+}
+.about-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-image-wrap { position: relative; }
+.about-main-img {
+  width: 100%; border-radius: 20px; height: 480px; object-fit: cover;
+  filter: brightness(0.75);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.about-accent-card {
+  position: absolute; bottom: -28px; right: -28px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 16px; padding: 28px 24px; text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  min-width: 160px;
+}
+.about-accent-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; font-weight: 800; color: var(--black); line-height: 1;
+}
+.about-accent-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(0,0,0,0.6); margin-top: 6px; font-weight: 600;
+}
+.about-corner {
+  position: absolute; top: -16px; left: -16px; width: 80px; height: 80px;
+  border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+  border-radius: 6px 0 0 0;
+}
+.about-content {}
+.about-tag {
+  font-size: 10px; letter-spacing: 4px; color: var(--gold);
+  text-transform: uppercase; font-weight: 600; margin-bottom: 16px;
+}
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3vw, 44px); font-weight: 700;
+  color: var(--white); line-height: 1.2; margin-bottom: 20px;
+}
+.about-title span { color: var(--gold); }
+.about-divider {
+  width: 50px; height: 2px; margin-bottom: 24px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.about-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--white-dim); line-height: 1.85;
+  font-weight: 300; margin-bottom: 32px;
+}
+.about-points { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+.about-points li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--white-dim); font-weight: 400;
+}
+.about-points li i { color: var(--gold); font-size: 12px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════
+   ENQUIRY
+═══════════════════════════════════════════ */
+#enquiry {
+  padding: 110px 5%;
+  background: var(--black-mid);
+  position: relative; overflow: hidden;
+}
+#enquiry::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+.enquiry-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 70px;
+  position: relative; z-index: 1;
+}
+.enquiry-form-wrap {
+  background: var(--black-card);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; padding: 50px 44px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+.enquiry-form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 6px;
+}
+.enquiry-form-sub {
+  font-size: 13px; color: var(--text-muted); margin-bottom: 32px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 8px;
+  color: var(--white); font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 400;
+  padding: 14px 18px;
+  transition: border-color 0.25s, background 0.25s;
+  outline: none; appearance: none; -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.03);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-muted); }
+.form-group select option { background: var(--black-card); color: var(--white); }
+.form-group textarea { resize: none; height: 100px; }
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  color: var(--black); border: none; padding: 17px;
+  border-radius: 8px; font-weight: 700; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  transition: transform 0.25s, box-shadow 0.25s;
+  margin-top: 6px;
+}
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(201,168,76,0.45); }
+
+.enquiry-info { display: flex; flex-direction: column; gap: 0; justify-content: center; }
+.enquiry-info-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 700; color: var(--white);
+  line-height: 1.2; margin-bottom: 14px;
+}
+.enquiry-info-title span { color: var(--gold); }
+.enquiry-info-desc {
+  font-size: 14px; color: var(--text-muted); line-height: 1.8;
+  font-weight: 300; margin-bottom: 44px;
+}
+.contact-items { display: flex; flex-direction: column; gap: 22px; }
+.contact-item {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+.contact-icon {
+  width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--gold);
+}
+.contact-text-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600; margin-bottom: 4px;
+}
+.contact-text-value {
+  font-size: 14px; color: var(--white); font-weight: 500;
+}
+.contact-text-value a { color: var(--white); text-decoration: none; }
+.contact-text-value a:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: #050505;
+  border-top: 1px solid rgba(201,168,76,0.12);
+  padding: 64px 5% 32px;
+  position: relative; z-index: 2;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.footer-brand {}
+.footer-logo {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+}
+.footer-logo-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 20px;
+  font-weight: 800; color: var(--black);
+}
+.footer-logo-text .t1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 700; color: var(--gold); line-height: 1.1;
+}
+.footer-logo-text .t2 {
+  font-size: 9px; letter-spacing: 2.5px; color: var(--text-muted);
+  text-transform: uppercase;
+}
+.footer-about {
+  font-size: 13px; color: var(--text-muted); line-height: 1.8;
+  font-weight: 300; margin-bottom: 24px;
+}
+.social-links { display: flex; gap: 10px; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1px solid rgba(201,168,76,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 14px; text-decoration: none;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.social-link:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); color: var(--gold); }
+
+.footer-col-title {
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 22px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-links li a {
+  font-size: 13px; color: var(--text-muted); text-decoration: none;
+  font-weight: 300; transition: color 0.2s;
+}
+.footer-links li a:hover { color: var(--white); }
+
+.footer-bottom {
+  max-width: 1200px; margin: 32px auto 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer-copy {
+  font-size: 12px; color: var(--text-muted); font-weight: 300;
+}
+.footer-copy span { color: var(--gold); }
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; color: var(--text-muted); font-style: italic;
+}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FLOAT
+═══════════════════════════════════════════ */
+.wa-float {
+  position: fixed; bottom: 30px; right: 30px; z-index: 9000;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: white; text-decoration: none;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  animation: wa-pulse 2.5s ease-in-out infinite;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(37,211,102,0.6), 0 0 0 8px rgba(37,211,102,0.1);
+  animation: none;
+}
+.wa-tooltip {
+  position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
+  background: var(--black-card); color: var(--white);
+  font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 8px;
+  white-space: nowrap; border: 1px solid rgba(37,211,102,0.2);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.wa-float:hover .wa-tooltip { opacity: 1; }
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 8px 30px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-inner { grid-template-columns: 1fr; gap: 60px; }
+  .about-accent-card { right: 10px; bottom: -20px; }
+  .enquiry-inner { grid-template-columns: 1fr; gap: 50px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-item:nth-child(5) { grid-column: span 1; }
+  .hero-stats { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-gold, .btn-outline { width: 100%; justify-content: center; }
+  .enquiry-form-wrap { padding: 30px 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/918983918130" class="wa-float" target="_blank" rel="noopener">
+  <i class="fab fa-whatsapp"></i>
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+</a>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">SE</div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-title">Sadguru Enterprises</span>
+      <span class="nav-logo-sub">Tours & Travels</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#enquiry" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#hero" onclick="toggleMenu()">Home</a></li>
+    <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+    <li><a href="#fleet" onclick="toggleMenu()">Fleet</a></li>
+    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+    <li><a href="#reviews" onclick="toggleMenu()">Reviews</a></li>
+    <li><a href="#enquiry" onclick="toggleMenu()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-crown"></i> Premium Travel Experience</div>
+    <div class="hero-logo-circle">SE</div>
+    <p class="hero-subtitle-company">Sadguru Enterprises</p>
+    <h1 class="hero-title">Your Journey,<br><span>Your Way</span></h1>
+    <p class="hero-sub">Reliable cab rentals, luxury travel experiences, airport transfers & outstation trips at affordable prices.</p>
+    <div class="hero-btns">
+      <a href="#enquiry" class="btn-gold"><i class="fas fa-calendar-check" style="margin-right:8px"></i>Book Now</a>
+      <a href="https://wa.me/918983918130" class="btn-outline" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp" style="color:#25D366;font-size:18px"></i> Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">5000+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Premium Cars</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Availability</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Our <span>Premium</span> Services</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">From local rides to luxury long-distance journeys, every trip is crafted for comfort and elegance.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <i class="fas fa-arrow-right service-arrow"></i>
+      <div class="service-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <div class="service-name">Local Cab Service</div>
+      <p class="service-desc">Comfortable, punctual local rides within the city. Available for hourly packages or point-to-point transfers.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <i class="fas fa-arrow-right service-arrow"></i>
+      <div class="service-icon"><i class="fas fa-plane-arrival"></i></div>
+      <div class="service-name">Airport Pickup & Drop</div>
+      <p class="service-desc">Stress-free airport transfers with flight tracking, meet & greet service, and professional chauffeurs.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <i class="fas fa-arrow-right service-arrow"></i>
+      <div class="service-icon"><i class="fas fa-road"></i></div>
+      <div class="service-name">Outstation Trips</div>
+      <p class="service-desc">Long-distance journeys made comfortable with experienced drivers, clean vehicles, and flexible scheduling.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <i class="fas fa-arrow-right service-arrow"></i>
+      <div class="service-icon"><i class="fas fa-gem"></i></div>
+      <div class="service-name">Luxury Car Rentals</div>
+      <p class="service-desc">Experience travel in style. Premium sedans and SUVs with world-class amenities for distinguished guests.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <i class="fas fa-arrow-right service-arrow"></i>
+      <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="service-name">Corporate Travel</div>
+      <p class="service-desc">Dedicated corporate accounts with priority booking, invoicing support, and premium fleet access.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <i class="fas fa-arrow-right service-arrow"></i>
+      <div class="service-icon"><i class="fas fa-users"></i></div>
+      <div class="service-name">Family Tours</div>
+      <p class="service-desc">Tailored family travel packages to top destinations with spacious vehicles and curated itineraries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FLEET ── -->
+<section id="fleet">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Fleet</div>
+    <h2 class="section-title">Choose Your <span>Ride</span></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">From compact sedans to spacious SUVs, our carefully maintained fleet ensures every journey is exceptional.</p>
+  </div>
+  <div class="fleet-grid">
+
+    <div class="fleet-card reveal reveal-delay-1">
+      <div class="fleet-img-wrap">
+        <div class="fleet-badge">Popular</div>
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80" alt="Ertiga" loading="lazy">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">Maruti Ertiga</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag"><i class="fas fa-snowflake" style="margin-right:4px"></i> AC</span>
+          <span class="fleet-tag">7 Seater</span>
+          <span class="fleet-tag">Comfortable</span>
+        </div>
+        <div class="fleet-price">
+          <span class="fleet-price-num">₹12</span>
+          <span class="fleet-price-unit">/ km</span>
+        </div>
+        <button class="fleet-book" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal reveal-delay-2">
+      <div class="fleet-img-wrap">
+        <div class="fleet-badge">Premium</div>
+        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80" alt="Innova" loading="lazy">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">Toyota Innova</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag"><i class="fas fa-snowflake" style="margin-right:4px"></i> AC</span>
+          <span class="fleet-tag">7 Seater</span>
+          <span class="fleet-tag">Spacious</span>
+        </div>
+        <div class="fleet-price">
+          <span class="fleet-price-num">₹16</span>
+          <span class="fleet-price-unit">/ km</span>
+        </div>
+        <button class="fleet-book" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal reveal-delay-3">
+      <div class="fleet-img-wrap">
+        <div class="fleet-badge">Economy</div>
+        <img src="https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=600&q=80" alt="Swift Dzire" loading="lazy">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">Swift Dzire</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag"><i class="fas fa-snowflake" style="margin-right:4px"></i> AC</span>
+          <span class="fleet-tag">4 Seater</span>
+          <span class="fleet-tag">Fuel Efficient</span>
+        </div>
+        <div class="fleet-price">
+          <span class="fleet-price-num">₹10</span>
+          <span class="fleet-price-unit">/ km</span>
+        </div>
+        <button class="fleet-book" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal reveal-delay-1">
+      <div class="fleet-img-wrap">
+        <div class="fleet-badge">Luxury</div>
+        <img src="https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=600&q=80" alt="Luxury Sedan" loading="lazy">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">Luxury Sedan</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag"><i class="fas fa-snowflake" style="margin-right:4px"></i> AC</span>
+          <span class="fleet-tag">4 Seater</span>
+          <span class="fleet-tag">Executive</span>
+        </div>
+        <div class="fleet-price">
+          <span class="fleet-price-num">₹22</span>
+          <span class="fleet-price-unit">/ km</span>
+        </div>
+        <button class="fleet-book" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </div>
+    </div>
+
+    <div class="fleet-card reveal reveal-delay-2">
+      <div class="fleet-img-wrap">
+        <div class="fleet-badge">SUV</div>
+        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="SUV" loading="lazy">
+      </div>
+      <div class="fleet-body">
+        <div class="fleet-name">Premium SUV</div>
+        <div class="fleet-tags">
+          <span class="fleet-tag"><i class="fas fa-snowflake" style="margin-right:4px"></i> AC</span>
+          <span class="fleet-tag">6 Seater</span>
+          <span class="fleet-tag">Off-road Ready</span>
+        </div>
+        <div class="fleet-price">
+          <span class="fleet-price-num">₹20</span>
+          <span class="fleet-price-unit">/ km</span>
+        </div>
+        <button class="fleet-book" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE US ── -->
+<section id="why">
+  <div class="section-header reveal">
+    <div class="section-tag">Why Sadguru</div>
+    <h2 class="section-title">The <span>Gold</span> Standard</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Every aspect of our service is designed to exceed expectations and deliver an experience worth remembering.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon-wrap"><i class="fas fa-clock"></i></div>
+      <div class="why-title">24/7 Availability</div>
+      <p class="why-desc">Round-the-clock service, any day of the year. Early morning flights or midnight arrivals — we're always ready.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon-wrap"><i class="fas fa-user-tie"></i></div>
+      <div class="why-title">Professional Drivers</div>
+      <p class="why-desc">All our chauffeurs are trained, verified, and experienced — ensuring your safety and comfort at all times.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon-wrap"><i class="fas fa-tag"></i></div>
+      <div class="why-title">Affordable Pricing</div>
+      <p class="why-desc">Transparent rates with no hidden charges. Premium experience at prices that make sense for every budget.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+      <div class="why-title">Safe & Comfortable</div>
+      <p class="why-desc">GPS-tracked, insured, and sanitized vehicles. Your safety is our highest priority on every journey.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon-wrap"><i class="fas fa-bolt"></i></div>
+      <div class="why-title">Quick Booking</div>
+      <p class="why-desc">Book in minutes via WhatsApp, call, or our enquiry form. Instant confirmation with no waiting games.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon-wrap"><i class="fas fa-star"></i></div>
+      <div class="why-title">Trusted Service</div>
+      <p class="why-desc">Thousands of satisfied customers across India. Built on a foundation of reliability and genuine care.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Gallery</div>
+    <h2 class="section-title">Travel <span>Moments</span></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Capturing the elegance of every journey — from mountain roads to city skylines.</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80" alt="Luxury car" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-camera"></i><span>Luxury Travel</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Airport" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-camera"></i><span>Airport Transfers</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80" alt="Highway" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-camera"></i><span>Highway Journeys</span></div>
+    </div>
+    <div class="gallery-item gallery-gold-card">
+      <i class="fas fa-crown"></i>
+      <div class="g-text">Sadguru Enterprises</div>
+      <div class="g-sub">Tours & Travels</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80" alt="Mountains" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-camera"></i><span>Outstation Trips</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Interior" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-camera"></i><span>Premium Comfort</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?w=600&q=80" alt="Night drive" loading="lazy">
+      <div class="gallery-overlay"><i class="fas fa-camera"></i><span>Night Rides</span></div>
+    </div>
+  </div>
+  <div class="insta-follow reveal" style="text-align:center;margin-top:40px">
+    <a href="https://instagram.com" class="insta-btn" target="_blank" rel="noopener">
+      <i class="fab fa-instagram"></i> Follow on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <div class="section-tag">Client Stories</div>
+    <h2 class="section-title">What Our <span>Guests</span> Say</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Real experiences from real travellers — because nothing speaks louder than trust earned on the road.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely seamless airport pickup. The driver was waiting with a name board, the car was spotless, and we reached on time despite traffic. Truly professional service."</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Rajesh Sharma</div>
+          <div class="review-loc">Mumbai — Airport Transfer</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We hired an Innova for a family trip to Mahabaleshwar. The driver knew all the scenic routes, was very courteous, and the car was super comfortable. Will book again!"</p>
+      <div class="review-author">
+        <div class="review-avatar">P</div>
+        <div>
+          <div class="review-name">Priya Kulkarni</div>
+          <div class="review-loc">Pune — Outstation Family Trip</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Used Sadguru for our corporate event transportation. Multiple cars, all on time, clean, and professional. Our clients were thoroughly impressed. Highly recommended!"</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Ankit Desai</div>
+          <div class="review-loc">Nashik — Corporate Travel</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best cab service in the region. Booked on WhatsApp, got instant confirmation, and the driver arrived 5 minutes early. Affordable and reliable — exactly what you want."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sneha Patil</div>
+          <div class="review-loc">Local City Ride</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Travelling with senior parents can be stressful, but Sadguru made it effortless. Patient, helpful driver and a very comfortable vehicle. Real peace of mind."</p>
+      <div class="review-author">
+        <div class="review-avatar">V</div>
+        <div>
+          <div class="review-name">Vikram Joshi</div>
+          <div class="review-loc">Outstation — Senior Travel</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The luxury sedan booking for our wedding anniversary was perfect. Premium car, uniformed driver, complimentary water — truly above and beyond. Unforgettable experience."</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Meera & Rohan</div>
+          <div class="review-loc">Luxury Ride — Anniversary</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image-wrap reveal">
+      <div class="about-corner"></div>
+      <img class="about-main-img" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900&q=80" alt="Luxury Travel Fleet" loading="lazy">
+      <div class="about-accent-card">
+        <div class="about-accent-num">8+</div>
+        <div class="about-accent-label">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="about-tag">Our Story</div>
+      <h2 class="about-title">Crafting <span>Extraordinary</span> Journeys</h2>
+      <div class="about-divider"></div>
+      <p class="about-body">Sadguru Enterprises provides reliable, safe, and affordable travel solutions with a commitment to comfort and customer satisfaction. From local rides to long-distance journeys, we make every trip memorable.</p>
+      <p class="about-body" style="margin-bottom:28px">Founded on the values of trust and service excellence, we have grown to become one of the most preferred travel partners in the region — connecting thousands of travellers to their destinations with dignity and care.</p>
+      <ul class="about-points">
+        <li><i class="fas fa-check-circle"></i> Fully licensed and insured fleet of premium vehicles</li>
+        <li><i class="fas fa-check-circle"></i> Background-verified, trained professional drivers</li>
+        <li><i class="fas fa-check-circle"></i> Real-time GPS tracking on every journey</li>
+        <li><i class="fas fa-check-circle"></i> Transparent pricing with zero hidden charges</li>
+        <li><i class="fas fa-check-circle"></i> Dedicated 24/7 customer support team</li>
+      </ul>
+      <a href="#enquiry" class="btn-gold" style="display:inline-flex;align-items:center;gap:10px">
+        <i class="fas fa-route"></i> Start Your Journey
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENQUIRY ── -->
+<section id="enquiry">
+  <div class="section-header reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Send an <span>Enquiry</span></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Ready to travel? Fill in the form and our team will get back to you within minutes.</p>
+  </div>
+  <div class="enquiry-inner">
+    <div class="enquiry-form-wrap reveal">
+      <div class="enquiry-form-title">Book Your Ride</div>
+      <div class="enquiry-form-sub">Fill in your details and we'll confirm your booking instantly.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXXXXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pickup Location</label>
+          <input type="text" placeholder="Where to pick you up?">
+        </div>
+        <div class="form-group">
+          <label>Drop Location</label>
+          <input type="text" placeholder="Your destination">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Car Type</label>
+          <select>
+            <option value="">Select a vehicle</option>
+            <option>Maruti Ertiga (7 Seater)</option>
+            <option>Toyota Innova (7 Seater)</option>
+            <option>Swift Dzire (4 Seater)</option>
+            <option>Luxury Sedan (4 Seater)</option>
+            <option>Premium SUV (6 Seater)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Any additional details, special requirements or questions..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="sendEnquiry()">
+        <i class="fas fa-paper-plane" style="margin-right:8px"></i>Send Enquiry
+      </button>
+    </div>
+    <div class="enquiry-info reveal reveal-delay-2">
+      <div class="enquiry-info-title">Let's Plan Your <span>Perfect Trip</span></div>
+      <p class="enquiry-info-desc">Our travel experts are available around the clock to assist with bookings, itineraries, and any questions you may have.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <div class="contact-text-label">Phone / Call</div>
+            <div class="contact-text-value"><a href="tel:+918983918130">+91 89839 18130</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="contact-text-label">WhatsApp</div>
+            <div class="contact-text-value"><a href="https://wa.me/918983918130" target="_blank" rel="noopener">+91 89839 18130</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="contact-text-label">Address</div>
+            <div class="contact-text-value">Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div>
+            <div class="contact-text-label">Instagram</div>
+            <div class="contact-text-value"><a href="https://instagram.com" target="_blank" rel="noopener">@sadguru_travels</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-globe"></i></div>
+          <div>
+            <div class="contact-text-label">Website</div>
+            <div class="contact-text-value">sadguruenterprise.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">SE</div>
+        <div class="footer-logo-text">
+          <div class="t1">Sadguru Enterprises</div>
+          <div class="t2">Tours & Travels</div>
+        </div>
+      </div>
+      <p class="footer-about">Providing reliable, safe, and affordable travel solutions with a commitment to comfort and customer satisfaction. Every journey matters.</p>
+      <div class="social-links">
+        <a href="https://wa.me/918983918130" class="social-link" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+        <a href="https://facebook.com" class="social-link" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+        <a href="tel:+918983918130" class="social-link"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Local Cab Service</a></li>
+        <li><a href="#services">Airport Transfers</a></li>
+        <li><a href="#services">Outstation Trips</a></li>
+        <li><a href="#services">Luxury Rentals</a></li>
+        <li><a href="#services">Corporate Travel</a></li>
+        <li><a href="#services">Family Tours</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Fleet</div>
+      <ul class="footer-links">
+        <li><a href="#fleet">Maruti Ertiga</a></li>
+        <li><a href="#fleet">Toyota Innova</a></li>
+        <li><a href="#fleet">Swift Dzire</a></li>
+        <li><a href="#fleet">Luxury Sedan</a></li>
+        <li><a href="#fleet">Premium SUV</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Testimonials</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#enquiry">Book Now</a></li>
+        <li><a href="https://wa.me/918983918130" target="_blank" rel="noopener">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Sadguru Enterprises</span>. All rights reserved.</p>
+    <p class="footer-tagline">Your Journey, Your Way — Since 2017</p>
+  </div>
+</footer>
+
+<script>
+// ── Custom Cursor ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) *.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .fleet-card, .service-card, .why-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.width = '60px'; ring.style.height = '60px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.width = '36px'; ring.style.height = '36px'; });
+});
+
+// ── Navbar Scroll ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Mobile Menu ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── Scroll Reveal ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// ── Number Counter ──
+function animCount(el, target, suffix) {
+  let cur = 0; const step = target / 60;
+  const timer = setInterval(() => {
+    cur += step;
+    if (cur >= target) { cur = target; clearInterval(timer); }
+    el.textContent = Math.floor(cur) + suffix;
+  }, 25);
+}
+const statsSection = document.querySelector('.hero-stats');
+if (statsSection) {
+  const statNums = document.querySelectorAll('.stat-num');
+  const data = [{ val: 5000, suffix: '+' }, { val: 8, suffix: '+' }, { val: 50, suffix: '+' }, { val: 24, suffix: '/7' }];
+  let counted = false;
+  window.addEventListener('scroll', () => {
+    if (!counted && window.scrollY > 0) {
+      counted = true;
+      statNums.forEach((el, i) => animCount(el, data[i].val, data[i].suffix));
+    }
+  });
+}
+
+// ── Enquiry Submit ──
+function sendEnquiry() {
+  const btn = document.querySelector('.submit-btn');
+  btn.innerHTML = '<i class="fas fa-check" style="margin-right:8px"></i>Enquiry Sent!';
+  btn.style.background = 'linear-gradient(135deg, #25D366, #128C7E)';
+  btn.style.color = 'white';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:8px"></i>Send Enquiry';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 3000);
+}
+
+// ── Smooth anchor scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
